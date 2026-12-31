@@ -282,6 +282,14 @@ module Twingly
         @body          = body
         @final_url     = final_url
       end
+
+      def ok?
+        (200..299).cover?(status)
+      end
+
+      def redirect?
+        (300..399).cover?(status)
+      end
     end
   end
 end

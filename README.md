@@ -27,7 +27,10 @@ irb -rlogger -rtwingly/http
 ```ruby
 logger = Logger.new($stdout); logger.level = :INFO
 client = Twingly::HTTP::Client.new(logger: logger, base_user_agent: "")
-client.get("http://example.org").status
+response = client.get("http://example.org")
+response.status
+response.ok?       # true for 200–299
+response.redirect? # true for 300–399, including 304
 ```
 
 ## Tests
